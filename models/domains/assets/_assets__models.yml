@@ -1,0 +1,4 @@
+version: 2
+models:
+  - name: int_asset_performance
+    description: "Performance et émissions évitées des actifs."

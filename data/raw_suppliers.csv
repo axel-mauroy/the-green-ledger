@@ -1,0 +1,5 @@
+supplier_id,supplier_name,sustainability_score,sector
+SUP-001,EcoLogistics,85,Logistics
+SUP-002,FastPower,42,Energy
+SUP-003,GreenBuild,92,Construction
+SUP-004,DirtyEnergy,15,Energy

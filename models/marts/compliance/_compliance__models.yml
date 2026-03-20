@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: fct_esg_regulatory_report
+    description: "Rapport réglementaire ESG et scores."
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: report_id
+        data_type: string
+        constraints:
+          - type: unique
+          - type: not_null

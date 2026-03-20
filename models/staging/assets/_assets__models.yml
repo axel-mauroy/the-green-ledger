@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: stg_asset_performance
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: asset_id
+        data_type: string
+      - name: asset_type
+        data_type: string
+      - name: location
+        data_type: string
+      - name: daily_yield_kwh
+        data_type: numeric
+      - name: status
+        data_type: string

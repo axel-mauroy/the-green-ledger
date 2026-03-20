@@ -1,0 +1,15 @@
+[project]
+name = "the-green-ledger"
+version = "0.1.0"
+description = "Reference Data Engineering project applying Craft Principles"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-core>=1.9.0",
+    "dbt-bigquery", # On garde un adapter par défaut, mais le code sera agnostique
+    "sqlfluff>=3.0.0",
+    "sqlfluff-templater-dbt",
+]
+
+[tool.uv]
+managed = true

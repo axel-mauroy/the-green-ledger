@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_energy_prices
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: energy_type
+        data_type: string
+      - name: price_per_unit
+        data_type: numeric
+      - name: currency
+        data_type: string
+      - name: effective_date
+        data_type: date

@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: dim_suppliers
+    description: "Dimension des fournisseurs et scores de durabilité."
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: supplier_id
+        data_type: string
+        constraints:
+          - type: unique
+          - type: not_null
+      - name: sustainability_score
+        data_type: numeric
+      - name: sustainability_tier
+        data_type: string
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Gold', 'Silver', 'Bronze']

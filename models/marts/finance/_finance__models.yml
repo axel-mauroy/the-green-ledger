@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: fct_energy_expenses
+    description: "Table de faits des dépenses énergétiques."
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: usage_id
+        data_type: string
+        constraints:
+          - type: unique
+          - type: not_null
+      - name: cost_eur
+        data_type: numeric
+        constraints:
+          - type: not_null
+  - name: fct_green_investments
+    description: "Investissements verts et ROI."
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: investment_id
+        data_type: string
+        constraints:
+          - type: unique
+          - type: not_null

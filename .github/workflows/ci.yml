@@ -1,0 +1,31 @@
+name: "DataOps CI - The Green Ledger"
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+          enable-cache: true
+
+      - name: Install Dependencies
+        run: uv sync
+
+      - name: SQLFluff Lint
+        run: uv run sqlfluff lint models/
+
+      - name: dbt Build (Contracts + Tests)
+        # On simule un build local (DuckDB par défaut pour la CI)
+        run: |
+          uv run dbt deps
+          uv run dbt build

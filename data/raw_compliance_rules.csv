@@ -1,0 +1,4 @@
+rule_id,rule_name,threshold,unit
+CSRD-001,Max Carbon Intensity,100,kgCO2/m2
+CSRD-002,Min Renewable Share,20,%
+ESG-001,Supplier Ethical Score,50,pts

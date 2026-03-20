@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: int_emissions_calculated
+    description: "Cœur du domaine Emissions : calcul de l'impact CO2."
+    columns:
+      - name: usage_id
+        data_type: string
+        tests: [unique, not_null]
+      - name: emission_kg_co2
+        data_type: numeric
+
+unit_tests:
+  - name: test_emissions_calculation_logic
+    description: "Vérifie le calcul PV * Facteur."
+    model: int_emissions_calculated
+    given:
+      - input: ref('stg_usage')
+        rows:
+          - {usage_id: '1', usage_quantite: 10, type_energie: 'ELECTRICITY'}
+      - input: ref('stg_emission_factors')
+        rows:
+          - {energy_type: 'ELECTRICITY', emission_factor: 0.5}
+    expect:
+      rows:
+        - {usage_id: '1', emission_kg_co2: 5.0}

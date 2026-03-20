@@ -1,0 +1,9 @@
+.venv/
+target/
+dbt_packages/
+logs/
+*.pyc
+__pycache__/
+.DS_Store
+profiles.yml
+dummy-key.json

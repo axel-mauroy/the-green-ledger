@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: int_vendor_sustainability
+    description: "Logique de scoring des fournisseurs."
+    columns:
+      - name: supplier_id
+        data_type: string
+      - name: sustainability_tier
+        data_type: string
+
+unit_tests:
+  - name: test_vendor_tier_logic
+    description: "Vérifie la logique Gold/Silver/Bronze."
+    model: int_vendor_sustainability
+    given:
+      - input: ref('stg_suppliers')
+        rows:
+          - {supplier_id: '1', sustainability_score: 85}
+          - {supplier_id: '2', sustainability_score: 65}
+          - {supplier_id: '3', sustainability_score: 40}
+    expect:
+      rows:
+        - {supplier_id: '1', sustainability_tier: 'Gold'}
+        - {supplier_id: '2', sustainability_tier: 'Silver'}
+        - {supplier_id: '3', sustainability_tier: 'Bronze'}

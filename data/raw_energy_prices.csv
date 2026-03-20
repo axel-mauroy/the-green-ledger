@@ -1,0 +1,5 @@
+energy_type,price_per_unit,currency,effective_date
+ELECTRICITY,0.15,EUR,2026-01-01
+FUEL,1.80,EUR,2026-01-01
+GAS,0.12,EUR,2026-01-01
+HYDROGEN,5.00,EUR,2026-01-01

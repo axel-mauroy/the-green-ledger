@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_suppliers
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: supplier_id
+        data_type: string
+      - name: supplier_name
+        data_type: string
+      - name: sustainability_score
+        data_type: numeric
+      - name: sector
+        data_type: string

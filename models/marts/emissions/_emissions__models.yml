@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: fct_carbon_footprint
+    description: "Table de faits centralisant les émissions de carbone."
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: usage_id
+        data_type: string
+        constraints:
+          - type: unique
+          - type: not_null
+        tests:
+          - unique
+          - not_null
+      - name: client_id
+        data_type: string
+        constraints:
+          - type: not_null
+      - name: date_evenement
+        data_type: date
+      - name: emission_kg_co2
+        data_type: numeric
+        constraints:
+          - type: not_null

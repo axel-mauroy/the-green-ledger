@@ -1,0 +1,5 @@
+id,client_id,usage_value,factor_type,event_date
+1,101,150.5,ELECTRICITY,2024-01-01
+2,102,50.0,FUEL,2024-01-02
+3,101,,GAS,2024-01-03
+4,103,200.0,HYDROGEN,2024-01-04

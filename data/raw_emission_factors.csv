@@ -1,0 +1,6 @@
+energy_type,emission_factor,unit
+ELECTRICITY,0.5,kgCO2/kWh
+FUEL,2.5,kgCO2/L
+GAS,2.0,kgCO2/m3
+HYDROGEN,0.1,kgCO2/kg
+UNKNOWN,0.0,kgCO2/unit

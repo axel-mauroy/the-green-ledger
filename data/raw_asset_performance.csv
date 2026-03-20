@@ -1,0 +1,4 @@
+asset_id,asset_type,location,daily_yield_kwh,status
+SOLAR-PARK-1,Solar,South-France,1500,Active
+WIND-TURBINE-1,Wind,North-Sea,3200,Active
+SOLAR-PARK-2,Solar,Spain,2100,Maintenance

@@ -1,0 +1,27 @@
+name: 'the_green_ledger'
+version: '1.0.0'
+config-version: 2
+
+profile: 'green_ledger'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["data"]
+
+target-path: "target"
+clean-targets:
+    - "target"
+    - "dbt_packages"
+
+models:
+  the_green_ledger:
+    staging:
+      +materialized: view
+    domains:
+      +materialized: view  # Core business logic logic is usually views unless heavy
+    marts:
+      +materialized: table
+      +persist_docs:
+        relation: true
+        columns: true

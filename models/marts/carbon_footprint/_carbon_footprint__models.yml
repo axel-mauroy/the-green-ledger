@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fct_carbon_emissions
+    description: "Table de faits centralisant les émissions de CO2 par usage énergétique."
+    config:
+      contract:
+        enforced: true
+    
+    columns:
+      - name: usage_id
+        description: "Clé unique de l'usage."
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - unique
+          - not_null
+
+      - name: client_id
+        description: "Identifiant du client."
+        data_type: string
+        constraints:
+          - type: not_null
+
+      - name: date_evenement
+        description: "Date de la consommation."
+        data_type: date
+        constraints:
+          - type: not_null
+
+      - name: type_energie
+        description: "Type d'énergie consommée."
+        data_type: string
+
+      - name: usage_quantite
+        description: "Quantité consommée."
+        data_type: numeric
+
+      - name: emission_kg_co2
+        description: "Émilion calculée en kg de CO2."
+        data_type: numeric
+        constraints:
+          - type: not_null

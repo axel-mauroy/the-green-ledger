@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: dim_renewable_assets
+    description: "Dimension des actifs d'énergie renouvelable."
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: asset_id
+        data_type: string
+        constraints:
+          - type: unique
+          - type: not_null
+      - name: asset_type
+        data_type: string
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Solar', 'Wind', 'Hydro']

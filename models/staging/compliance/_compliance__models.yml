@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_compliance_rules
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: rule_id
+        data_type: string
+      - name: rule_name
+        data_type: string
+      - name: threshold
+        data_type: numeric
+      - name: unit
+        data_type: string

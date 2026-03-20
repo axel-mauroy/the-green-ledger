@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: int_energy_costs
+    description: "Calcul des coûts énergétiques."
+    columns:
+      - name: usage_id
+        data_type: string
+      - name: cost_eur
+        data_type: numeric

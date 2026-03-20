@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_usage_prepared
+    description: "Données d'usage préparées (filtrage des inconnus et erreurs)."
+    columns:
+      - name: usage_id
+        data_type: string
+        tests:
+          - unique
+          - not_null
+      - name: type_energie
+        data_type: string
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ELECTRICITY', 'FUEL', 'GAS', 'HYDROGEN']
+
+unit_tests:
+  - name: test_int_usage_prepared_filters_unknown
+    description: "Vérifie que les types ENERGIE 'UNKNOWN' sont filtrés."
+    model: int_usage_prepared
+    given:
+      - input: ref('stg_usage')
+        rows:
+          - {usage_id: '1', type_energie: 'ELECTRICITY', usage_quantite: 100}
+          - {usage_id: '2', type_energie: 'UNKNOWN', usage_quantite: 50}
+          - {usage_id: '3', type_energie: 'FUEL', usage_quantite: -10}
+    expect:
+      rows:
+        - {usage_id: '1', type_energie: 'ELECTRICITY', usage_quantite: 100}

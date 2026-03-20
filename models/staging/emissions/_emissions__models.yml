@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: stg_emission_factors
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: energy_type
+        data_type: string
+      - name: emission_factor
+        data_type: numeric
+      - name: unit
+        data_type: string

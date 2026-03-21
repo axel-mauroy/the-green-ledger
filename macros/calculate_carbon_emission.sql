@@ -1,7 +1,9 @@
 {% macro calculate_carbon_emission(usage_col, factor_type_col) %}
     /*
        Macro du Domaine : Calcul de l'empreinte carbone (kg CO2)
-       Pattern : Hardened Domain Logic (NULL-safe & Type-safe)
+       Pattern : Analytical Domain Logic (Logique de Reconstitution)
+       Note : Cette règle est ici positionnée comme une règle de lecture/reporting
+              analytique, isolée des services transactionnels.
        Auteurs : Data Engineering Craftsmanship Reference Project
     */
     CASE 
